@@ -1,0 +1,230 @@
+/* Basic Reset and Font Setup */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    font-size: 10pt;
+    /* Default text size for a professional document */
+}
+
+.invoice-container {
+    width: 8.5in;
+    /* Standard paper width */
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* General Layout and Spacing */
+.separator {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 20px 0;
+}
+
+/* Header Section */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    color: #333;
+    /* Dark gray for standard text */
+}
+
+.logo-placeholder h1 {
+    font-size: 1.5em;
+    color: #004d99;
+    /* Example corporate blue */
+    margin-bottom: 0;
+}
+
+.logo-placeholder p {
+    margin-top: 0;
+    font-size: 0.9em;
+}
+
+.company-details p {
+    margin: 0;
+    text-align: right;
+    font-size: 0.9em;
+}
+
+/* Invoice Details Bar (mimicking the table row in the source) */
+.details-bar {
+    display: flex;
+    flex-direction: column;
+    background-color: #e9e9e9;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.details-bar h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.2em;
+    text-align: center;
+}
+
+.detail-group {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+.detail-group p {
+    margin: 0;
+    font-size: 0.85em;
+    flex: 1;
+    text-align: center;
+}
+
+/* Bill To Section */
+.bill-to {
+    margin-bottom: 30px;
+    padding: 10px;
+    border: 1px solid #eee;
+}
+
+.bill-to h3 {
+    color: #004d99;
+    margin-top: 0;
+    font-size: 1.1em;
+}
+
+.bill-to p {
+    margin: 2px 0;
+    font-size: 0.9em;
+}
+
+/* Items Table */
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+.items-table th,
+.items-table td {
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 0.9em;
+}
+
+.items-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.items-table td:nth-child(3),
+/* Units */
+.items-table td:nth-child(4),
+/* Unit Price */
+.items-table td:nth-child(6) {
+    /* Amount */
+    text-align: right;
+}
+
+/* Summary and Notes */
+.summary-and-notes {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.notes-section {
+    width: 60%;
+}
+
+.summary-section {
+    width: 35%;
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.summary-row.total {
+    font-size: 1em;
+    font-weight: bold;
+}
+
+.summary-row.balance {
+    padding-top: 10px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #c00;
+    /* Red for emphasis on balance due */
+    border-bottom: none;
+}
+
+
+/* Payment Instructions */
+.payment-instructions h3 {
+    color: #004d99;
+    margin-bottom: 15px;
+}
+
+.payment-methods {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.method-box {
+    width: 50%;
+}
+
+.method-box h4 {
+    margin-top: 0;
+    color: #333;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+}
+
+.qr-code {
+    text-align: center;
+}
+
+.qr-placeholder {
+    height: 100px;
+    /* Placeholder size for the QR code */
+    line-height: 100px;
+    border: 1px dashed #ccc;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+}
+
+/* Editable Placeholders */
+[contenteditable="true"] {
+    /* Style to help identify editable fields in the browser */
+    border-bottom: 1px dotted #004d99;
+    padding: 1px 2px;
+    display: inline-block;
+    min-width: 20px;
+    transition: background-color 0.2s;
+}
+
+[contenteditable="true"]:focus {
+    background-color: #ffffcc;
+    outline: none;
+}
+
+/* Footer */
+.footer-info {
+    text-align: center;
+    font-size: 0.8em;
+    color: #666;
+    margin-top: 30px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+}
