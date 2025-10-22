@@ -103,7 +103,7 @@ body {
 .items-table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 30px;
+    margin-bottom: 10px;
 }
 
 .items-table th,
@@ -134,6 +134,7 @@ body {
     display: flex;
     justify-content: space-between;
     margin-bottom: 30px;
+    margin-top: 10px;
 }
 
 .notes-section {
@@ -219,6 +220,38 @@ body {
     outline: none;
 }
 
+/* Action Buttons */
+.action-btn {
+    padding: 8px 15px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9em;
+    display: inline-block;
+    /* Ensure they show up correctly */
+}
+
+#add-row-btn {
+    background-color: #007bff;
+    color: white;
+    margin-bottom: 15px;
+}
+
+#add-row-btn:hover {
+    background-color: #0056b3;
+}
+
+.save-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.save-btn:hover {
+    background-color: #1e7e34;
+}
+
 /* Footer */
 .footer-info {
     text-align: center;
@@ -227,4 +260,21 @@ body {
     margin-top: 30px;
     padding-top: 10px;
     border-top: 1px solid #ddd;
+}
+
+/* Print Styles - Crucial for a clean PDF save */
+@media print {
+
+    /* The JavaScript will handle hiding the buttons and removing borders. 
+       This CSS is a fallback for elements we don't want on the PDF at all. */
+    .invoice-container {
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Ensure the print output is clean */
+    body {
+        background-color: #fff !important;
+    }
 }
