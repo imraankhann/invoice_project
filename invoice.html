@@ -6,6 +6,133 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tax Invoice - 00023922</title>
     <link rel="stylesheet" href="styles.css">
+    <script>
+        // --- CALCULATION LOGIC ---
+        // Simple calculation function (assumes 10% GST for all items for simplicity)
+        function calculateTotal() {
+            const tableBody = document.querySelector('.items-table tbody');
+            let grandTotal = 0;
+
+            // 1. Iterate over all rows in the table body
+            tableBody.querySelectorAll('tr').forEach(row => {
+                const amountElement = row.querySelector('[data-type="amount"]');
+                const unitPriceElement = row.querySelector('[data-type="unit-price"]');
+                const unitsElement = row.querySelector('[data-type="units"]');
+
+                if (unitPriceElement && unitsElement && amountElement) {
+                    // Use parseFloat/parseInt to get numeric values, defaulting to 0
+                    const unitPrice = parseFloat(unitPriceElement.textContent.replace(/[^0-9.]/g, '')) || 0;
+                    const units = parseInt(unitsElement.textContent.replace(/[^0-9]/g, '')) || 0;
+
+                    const rowAmount = units * unitPrice;
+                    // Update the row amount field
+                    amountElement.textContent = rowAmount.toFixed(2);
+                    grandTotal += rowAmount;
+                }
+            });
+
+            // 2. Calculate Tax (GST is 10% in Australia, which is 1/11th of the inclusive total)
+            const taxRate = 1 / 11;
+            const totalTax = grandTotal * taxRate;
+
+            // 3. Update Summary Section
+            document.querySelector('[data-summary="tax-amount"]').textContent = totalTax.toFixed(2);
+            document.querySelector('[data-summary="total-amount"]').textContent = grandTotal.toFixed(2);
+            // Balance Due = Total Amount - Total Paid (assuming Total Paid is 0.00)
+            document.querySelector('[data-summary="balance-due"]').textContent = grandTotal.toFixed(2);
+
+            // Update footer totals as well for consistency
+            document.querySelector('.footer-balance').textContent = grandTotal.toFixed(2);
+        }
+
+        // --- ROW ADDITION LOGIC ---
+        function addNewRow() {
+            const tableBody = document.querySelector('.items-table tbody');
+            const newRow = tableBody.insertRow();
+            newRow.innerHTML = `
+                <td contenteditable="true">NEW-ITEM</td>
+                <td contenteditable="true">New Item Description</td>
+                <td contenteditable="true" data-type="units">1</td>
+                <td contenteditable="true" data-type="unit-price">100.00</td>
+                <td contenteditable="true">GST</td>
+                <td contenteditable="true" data-type="amount">100.00</td>
+            `;
+
+            // Attach event listeners to the new editable cells
+            newRow.querySelectorAll('[contenteditable="true"]').forEach(cell => {
+                cell.addEventListener('blur', calculateTotal);
+                cell.addEventListener('keydown', function (event) {
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
+                        calculateTotal();
+                    }
+                });
+            });
+
+            calculateTotal(); // Recalculate with the new row
+        }
+
+        // --- PDF SAVE FIX LOGIC ---
+        // Function to prepare the document for a clean print/PDF save
+        function prepareForPrint(isPrinting) {
+            document.querySelectorAll('[contenteditable="true"]').forEach(element => {
+                if (isPrinting) {
+                    // Temporarily remove the dotted blue border for a clean print
+                    element.style.borderBottom = 'none';
+                    element.style.padding = '0';
+                    element.style.backgroundColor = 'transparent';
+                } else {
+                    // Restore the editable style after printing is done
+                    element.style.borderBottom = '1px dotted #004d99';
+                    element.style.padding = '1px 2px';
+                    element.style.backgroundColor = '';
+                }
+            });
+
+            // Also hide the action buttons before printing
+            const actionButtons = document.querySelectorAll('.action-btn');
+            actionButtons.forEach(btn => {
+                btn.style.display = isPrinting ? 'none' : 'inline-block';
+            });
+        }
+
+        // Function to handle the Save as PDF action
+        function saveAsPDF() {
+            // 1. Ensure all calculations are up-to-date
+            calculateTotal();
+
+            // 2. Prepare the document (remove borders/styles)
+            prepareForPrint(true);
+
+            // 3. Trigger the browser print/save dialog
+            alert("To save as PDF, please select 'Save as PDF' or 'Microsoft Print to PDF' in the print dialog that appears.");
+            window.print();
+
+            // 4. Use a timeout to restore the editable fields *after* the print dialog closes.
+            setTimeout(() => {
+                prepareForPrint(false);
+            }, 500);
+        }
+
+        // --- INITIAL SETUP ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial calculation and listener setup for the original row
+            document.querySelectorAll('.items-table tbody tr [contenteditable="true"]').forEach(cell => {
+                cell.addEventListener('blur', calculateTotal);
+                cell.addEventListener('keydown', function (event) {
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
+                        calculateTotal();
+                    }
+                });
+            });
+            calculateTotal();
+
+            // Attach listeners to the action buttons
+            document.getElementById('add-row-btn').addEventListener('click', addNewRow);
+            document.getElementById('save-pdf-btn').addEventListener('click', saveAsPDF);
+        });
+    </script>
 </head>
 
 <body>
@@ -14,11 +141,11 @@
         <div class="header">
             <div class="logo-placeholder">
                 <p><strong>[Placeholder for Logo Image]</strong></p>
-                <h1>Switch Direction Pty Ltd</h1>
+                <h1>AUSSIE CARTRIDGE HUN PTY LYD</h1>
             </div>
             <div class="company-details">
-                <p>Phone: <span contenteditable="true">03 8418 0020</span></p>
-                <p>Email: <span contenteditable="true">info@switchdirection.com.au</span></p>
+                <p>Phone: <span contenteditable="true">03 9717 7360</span></p>
+                <p>Email: <span contenteditable="true">Info@aussiecartridgehub.com.au</span></p>
                 <p>ABN: <span contenteditable="true">53 992 293 550</span></p>
             </div>
         </div>
@@ -61,13 +188,15 @@
                 <tr>
                     <td contenteditable="true">CT203487</td>
                     <td contenteditable="true">XEROX CT203487 OEM TONER</td>
-                    <td contenteditable="true">1</td>
-                    <td contenteditable="true">262.00</td>
+                    <td contenteditable="true" data-type="units">1</td>
+                    <td contenteditable="true" data-type="unit-price">262.00</td>
                     <td contenteditable="true">GST</td>
-                    <td contenteditable="true">262.00</td>
+                    <td contenteditable="true" data-type="amount">262.00</td>
                 </tr>
             </tbody>
         </table>
+
+        <button id="add-row-btn" class="action-btn">➕ Add Item Row</button>
 
         <div class="summary-and-notes">
             <div class="notes-section">
@@ -75,15 +204,17 @@
                 <p contenteditable="true">We appreciate your business.</p>
                 <p class="online-link">View your invoice online: <a href="#" contenteditable="true">Click here to
                         view</a></p>
+                <button id="save-pdf-btn" class="action-btn save-btn">💾 Save as PDF</button>
             </div>
             <div class="summary-section">
                 <div class="summary-row">
-                    <span>Tax ($23.82)</span>
-                    <span>$ <span contenteditable="true">23.82</span></span>
+                    <span>Tax (GST, approx. 1/11th)</span>
+                    <span>$ <span contenteditable="true" data-summary="tax-amount">23.82</span></span>
                 </div>
                 <div class="summary-row total">
                     <span><strong>Total Amount (inc. tax)</strong></span>
-                    <span><strong>$ <span contenteditable="true">262.00</span></strong></span>
+                    <span><strong>$ <span contenteditable="true"
+                                data-summary="total-amount">262.00</span></strong></span>
                 </div>
                 <div class="summary-row">
                     <span>Total paid</span>
@@ -91,7 +222,8 @@
                 </div>
                 <div class="summary-row balance">
                     <span><strong>Balance due</strong></span>
-                    <span><strong>$ <span contenteditable="true">262.00</span></strong></span>
+                    <span><strong>$ <span contenteditable="true"
+                                data-summary="balance-due">262.00</span></strong></span>
                 </div>
             </div>
         </div>
@@ -105,13 +237,13 @@
                 <div class="method-box">
                     <h4>Bank deposit via EFT</h4>
                     <p><strong>Bank:</strong> <span contenteditable="true">COMMBANK</span></p>
-                    <p><strong>Name:</strong> <span contenteditable="true">SWITCH DIRECTION</span></p>
-                    <p><strong>BSB:</strong> <span contenteditable="true">063185</span></p>
-                    <p><strong>AC#:</strong> <span contenteditable="true">10822688</span></p>
+                    <p><strong>Name:</strong> <span contenteditable="true">Aussie Cartridge Hub</span></p>
+                    <p><strong>BSB:</strong> <span contenteditable="true">067-873</span></p>
+                    <p><strong>AC#:</strong> <span contenteditable="true">1509 5946</span></p>
                     <p><strong>Ref#:</strong> <span contenteditable="true">00023922</span></p>
                 </div>
                 <div class="method-box qr-code">
-                    <div class="qr-placeholder"></div>
+                    <div class="qr-placeholder">QR Code Placeholder</div>
                     <p>Scan the QR code or click the link above to view this invoice online.</p>
                 </div>
             </div>
@@ -119,7 +251,8 @@
 
         <div class="footer-info">
             <p>Page 1 of 1</p>
-            <p>Invoice no: 00023922 | Due date: 08/02/2024 | Balance due: $262.00</p>
+            <p>Invoice no: 00023922 | Due date: 08/02/2024 | Balance due: $<span class="footer-balance">262.00</span>
+            </p>
         </div>
 
     </div>
