@@ -10,7 +10,7 @@ function createWindow() {
         }
     });
 
-    win.loadFile('invoice.html');
+    win.loadFile('invoice2.html');
 }
 
 app.whenReady().then(() => {
